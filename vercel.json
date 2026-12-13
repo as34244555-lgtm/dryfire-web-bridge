@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/live", "destination": "/api/live" },
+    { "source": "/presence", "destination": "/api/presence" },
+    { "source": "/invite", "destination": "/api/invite" },
+    { "source": "/invite/respond", "destination": "/api/invite-respond" },
+    { "source": "/lobby", "destination": "/api/lobby" },
+    { "source": "/state", "destination": "/api/state" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
+    }
+  ]
+}

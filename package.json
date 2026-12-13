@@ -1,0 +1,13 @@
+{
+  "name": "dryfire-web-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dry Fire Web Köprüsü — Vercel site + veri API",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3"
+  }
+}

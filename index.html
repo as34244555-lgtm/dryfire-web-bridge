@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dry Fire — Web Köprüsü</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Dry Fire · Vercel</p>
+      <h1>Web Köprüsü</h1>
+      <p class="lede">
+        Bu site hem vitrin hem veri hattı: oyun buraya yazar, diğer cihaz buradan okur.
+      </p>
+    </header>
+
+    <section class="panel status">
+      <div>
+        <span class="label">Köprü</span>
+        <strong id="bridgeStatus">bağlanıyor…</strong>
+      </div>
+      <div>
+        <span class="label">Çevrimiçi</span>
+        <strong id="onlineCount">—</strong>
+      </div>
+      <div>
+        <span class="label">Depolama</span>
+        <strong id="storageKind">—</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Veri uçları (oyun bunları kullanır)</h2>
+      <ul class="endpoints">
+        <li><code>POST /presence</code> — oyuncu adı kaydı</li>
+        <li><code>POST /invite</code> — isimle davet</li>
+        <li><code>POST /invite/respond</code> — evet / hayır</li>
+        <li><code>GET /lobby?name=</code> — davet / eşleşme oku</li>
+        <li><code>POST /state</code> · <code>GET /state?name=</code> — konum / sağlık</li>
+      </ul>
+    </section>
+
+    <section class="panel grid2">
+      <div>
+        <h2>Canlı oyuncular</h2>
+        <ul id="playerList" class="list"></ul>
+      </div>
+      <div>
+        <h2>Son konum paketleri</h2>
+        <ul id="stateList" class="list mono"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Oyuna yazılacak BaseUrl</h2>
+      <code id="baseUrlHint" class="code"></code>
+      <p class="hint">DefaultGame.ini → <code>[DryFireWebBridge] BaseUrl=...</code></p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
